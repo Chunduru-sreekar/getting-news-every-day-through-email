@@ -1,16 +1,27 @@
 import requests
 from send_email import send_email
+
+topic = "india"
+
 api_key = "54fb6c69b4f84b1aa1d02d4790b2b389"
-url = ("https://newsapi.org/v2/everything?q=india&"
-       "from=2026-02-23&sortBy=publishedAt&"
-       "apiKey=54fb6c69b4f84b1aa1d02d4790b2b389")
+url = ("https://newsapi.org/v2/everything?"
+       f"q={topic}&"
+       "from=2026-02-23&"
+       "sortBy=publishedAt&"
+       "apiKey=54fb6c69b4f84b1aa1d02d4790b2b389&language=en")
 
 request = requests.get(url)
 content = request.json()
 body = ""
-for article in (content["articles"]):
-       if article["description"] is not None:
-              body = body + article["title"] + article["description"] +  2*"\n"
+for article in content["articles"][:20]:
+       if article["description"] is not  None:
+              body = ("subject: Today's news"
+                      + "\n" + body + article["title"] + "\n" + article["description"] + "\n" + article["url"] + 2*"\n")
 
-body = body.encode("utf-8")
-send_email(message=body)
+
+sender_email = "srikarch285@gmail.com"
+receiver_email = "sreekarseshsaichunduru@gmail.com"
+
+message = f"subject: Today's news\nFrom:{sender_email}\nTo:{receiver_email}\n\n{body}"
+encoded_message = message.encode("utf-8")
+send_email(encoded_message)
