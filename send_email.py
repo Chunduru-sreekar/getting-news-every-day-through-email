@@ -6,7 +6,7 @@ def send_email(message):
     port = 465
 
     username = "srikarch285@gmail.com"
-    password = "sxlrhoqnfmajgnav"
+    password = "pacs mixz eoqp suxe"
 
     receiver = "sreekarseshasaichunduru@gmail.com"
     context = ssl.create_default_context()
@@ -14,6 +14,6 @@ def send_email(message):
     with smtplib.SMTP_SSL(host, port, context=context) as server:
         server.login(username, password)
         server.sendmail(username, receiver, message)
-
+        
 
 send_email("Hello, how are you?")
